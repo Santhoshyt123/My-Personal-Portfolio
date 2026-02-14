@@ -39,20 +39,24 @@ $(document).ready(function () {
 
     // <!-- emailjs to mail contact form data -->
    // EmailJS Contact Form
-emailjs.init("oYhBizB4DzufMS7kc");
+(function () {
+    emailjs.init("oYhBizB4DzufMS7kc");
+})();
 
-$("#contact-form").submit(function (event) {
-    event.preventDefault();
+document.getElementById("contact-form")
+    .addEventListener("submit", function (event) {
+        event.preventDefault();
 
-    emailjs.sendForm("service_4h4x94q", "template_4xdp5xi", "#contact-form")
-        .then(function () {
-            alert("Message Sent Successfully!");
-            document.getElementById("contact-form").reset();
-        }, function (error) {
-            console.log(error);
-            alert("Failed to Send Message!");
-        });
-});
+        emailjs.sendForm("service_4h4x94q", "template_4xdp5xi", this)
+            .then(function () {
+                alert("Message Sent Successfully!");
+                document.getElementById("contact-form").reset();
+            }, function (error) {
+                console.log(error);
+                alert("Failed to Send Message!");
+            });
+    });
+
 
     // <!-- emailjs to mail contact form data -->
 
